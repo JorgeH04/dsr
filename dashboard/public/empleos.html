@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel de agentes</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <a href="/" class="volver-panel">Volver al panel</a>
+    <h1>Panel de agentes autónomos</h1>
+    <p class="subtitulo">Elegí con cuál trabajar. Si el agente pide aprobación, va a aparecer un mensaje en el log — respondé "s" o "n" en el cuadro de texto de esa corrida.</p>
+  </header>
+
+  <main>
+    <nav class="panel-nav" aria-label="Vistas del panel">
+      <button id="ver-agentes" type="button" aria-pressed="true">Agentes</button>
+      <button id="ver-busquedas" type="button" aria-pressed="false">Búsquedas</button>
+      <button id="ver-historial" type="button" aria-pressed="false">Historial</button>
+    </nav>
+    <div id="panel-agentes">
+      <div id="tarjetas"></div>
+      <section id="corridas" class="corridas"></section>
+    </div>
+    <section id="panel-busquedas" hidden aria-labelledby="titulo-busquedas">
+      <div class="panel-nav">
+        <h2 id="titulo-busquedas">Búsquedas</h2>
+        <button id="actualizar-busquedas" type="button">Actualizar</button>
+        <button id="enviar-seleccion" type="button" disabled>Enviar seleccionados</button>
+        <span id="estado-seleccion" role="status"></span>
+      </div>
+      <nav class="panel-nav" aria-label="Tipos de búsqueda">
+        <button id="busquedas-administrativa" type="button" aria-pressed="true">Búsquedas de automatizaciones</button>
+        <button id="busquedas-atencion" type="button" aria-pressed="false">Búsquedas de atención con IA</button>
+      </nav>
+      <p id="estado-busquedas" role="status"></p>
+      <div id="corridas-busquedas" class="corridas"></div>
+      <div id="lotes-busquedas"></div>
+    </section>
+    <section id="panel-historial" hidden aria-labelledby="titulo-historial">
+      <div class="panel-nav">
+        <h2 id="titulo-historial">Historial de ejecuciones</h2>
+        <button id="actualizar-historial" type="button">Actualizar</button>
+      </div>
+      <p id="estado-historial" role="status"></p>
+      <div class="historial-tabla" id="historial-tabla" hidden>
+        <table>
+          <thead><tr><th>Agente</th><th>Estado</th><th>Inicio</th><th>Fin</th><th>Código de salida</th></tr></thead>
+          <tbody id="historial-filas"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <template id="categoria-template">
+    <section class="categoria-seccion">
+      <h2 class="categoria-titulo"></h2>
+      <div class="tarjetas"></div>
+    </section>
+  </template>
+
+  <template id="tarjeta-template">
+    <article class="tarjeta">
+      <h2 class="tarjeta-nombre"></h2>
+      <p class="tarjeta-descripcion"></p>
+
+      <div class="tarjeta-datos" hidden>
+        <p class="tarjeta-datos-ruta"></p>
+        <p class="tarjeta-datos-info"></p>
+        <div class="tarjeta-datos-botones">
+          <button type="button" class="tarjeta-ver-datos">Ver datos actuales</button>
+          <label class="tarjeta-subir-label">
+            Subir excel nuevo
+            <input type="file" class="tarjeta-subir-input" accept=".xlsx,.xls" hidden />
+          </label>
+        </div>
+        <div class="tarjeta-datos-preview" hidden></div>
+      </div>
+
+      <button class="tarjeta-boton">Correr</button>
+    </article>
+  </template>
+
+  <template id="corrida-template">
+    <article class="corrida">
+      <div class="corrida-header">
+        <span class="corrida-nombre"></span>
+        <span class="corrida-estado">en curso...</span>
+        <a class="corrida-descargar" href="#" target="_blank" hidden>Descargar resultado</a>
+        <button class="corrida-detener">Detener</button>
+      </div>
+      <pre class="corrida-log"></pre>
+      <form class="corrida-stdin-form">
+        <input type="text" class="corrida-stdin-input" placeholder="Respuesta para el agente (ej. s / n) — ENTER para enviar" />
+        <button type="submit">Enviar</button>
+      </form>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

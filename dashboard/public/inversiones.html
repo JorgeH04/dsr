@@ -1,0 +1,28 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inversiones</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/inversiones.js" defer></script>
+</head>
+<body>
+  <main class="modulos">
+    <a href="/">Volver al panel</a>
+    <h1>Inversiones</h1>
+    <form class="tarjeta informe-form" id="nuevo">
+      <h2>Guardar informe</h2>
+      <label>Título <input name="titulo" required maxlength="250"></label>
+      <label>Fecha de investigación <input name="fecha" type="date" required></label>
+      <label>Texto completo <textarea name="texto" rows="8" required maxlength="500000"></textarea></label>
+      <label>Fuentes (una URL por línea) <textarea name="fuentes" rows="3" required></textarea></label>
+      <button class="tarjeta-boton" type="submit">Guardar informe</button>
+    </form>
+    <p id="estado" role="status"></p>
+    <h2>Informes guardados</h2>
+    <ul id="informes"></ul>
+    <article id="informe" class="tarjeta" hidden></article>
+  </main>
+</body>
+</html>

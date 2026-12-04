@@ -1,0 +1,14 @@
+# Dependencias y logs
+/node_modules/
+*.log
+
+# Configuración local y credenciales
+.env
+.env.*
+!.env.example
+/.codex/
+
+# Archivos generados, sesiones y datos privados
+/tmp-uploads/
+/data/*
+!/data/plantilla-prospectos.xlsx

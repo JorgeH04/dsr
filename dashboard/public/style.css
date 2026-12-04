@@ -1,0 +1,209 @@
+/* dashboard/public/style.css
+   -----------------------------------------------------------------------
+   No tenía tu style.css original de arcaheroku, así que armé algo
+   funcional y simple. Si querés que se vea igual, reemplazá este
+   archivo directamente por el tuyo — los nombres de clase son los
+   mismos (tarjeta, corrida, categoria-seccion, etc.) porque app.js
+   e index.html están armados idénticos a los tuyos.
+   ----------------------------------------------------------------------- */
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #14161a;
+  color: #e6e6e6;
+  margin: 0;
+  padding: 24px;
+}
+
+header h1 { margin-bottom: 4px; }
+.subtitulo { color: #9a9a9a; margin-top: 0; }
+
+.panel-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.panel-nav h2 { margin: 0; }
+.panel-nav button {
+  background: #2c2f36;
+  border: 1px solid #444;
+  border-radius: 6px;
+  color: white;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.panel-nav button[aria-pressed="true"] { background: #3b6cf6; border-color: #3b6cf6; }
+.historial-tabla { overflow-x: auto; }
+.historial-tabla table { width: 100%; border-collapse: collapse; }
+.historial-tabla th, .historial-tabla td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #333; }
+.historial-tabla th { background: #23262c; }
+
+#lotes-busquedas .hoja-preview { margin: 0 0 20px; padding: 16px; background: #1e2126; border-radius: 8px; }
+#lotes-busquedas h4 { margin: 0 0 12px; font-size: 1rem; }
+#lotes-busquedas table { font-size: 0.85rem; }
+#lotes-busquedas th, #lotes-busquedas td { padding: 8px 10px; vertical-align: top; min-width: 110px; }
+#lotes-busquedas th:first-child, #lotes-busquedas td:first-child { min-width: 60px; text-align: center; }
+#lotes-busquedas td:nth-child(5) { min-width: 240px; }
+#lotes-busquedas td:nth-child(6) { max-width: 210px; overflow-wrap: anywhere; }
+
+.categoria-seccion { margin-bottom: 32px; }
+.categoria-titulo {
+  border-bottom: 1px solid #333;
+  padding-bottom: 6px;
+  color: #8ab4f8;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.tarjeta {
+  background: #1e2126;
+  border: 1px solid #2c2f36;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tarjeta-nombre { margin: 0; font-size: 1.05rem; }
+.tarjeta-descripcion { color: #a8a8a8; font-size: 0.9rem; margin: 0; }
+
+.tarjeta-boton {
+  margin-top: auto;
+  background: #3b6cf6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.tarjeta-boton:disabled { background: #444; cursor: not-allowed; }
+
+.tarjeta-datos {
+  background: #16181c;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 0.8rem;
+}
+.tarjeta-datos-ruta { margin: 0; color: #8ab4f8; word-break: break-all; }
+.tarjeta-datos-info { margin: 4px 0; color: #888; }
+.tarjeta-datos-botones { display: flex; gap: 8px; flex-wrap: wrap; }
+.tarjeta-ver-datos, .tarjeta-subir-label {
+  background: #2c2f36;
+  color: #e6e6e6;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.importar-work { display: grid; gap: 6px; margin-top: 12px; }
+.importar-work textarea {
+  width: 100%;
+  resize: vertical;
+  background: #14161a;
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: inherit;
+  padding: 8px;
+}
+.importar-work button { justify-self: start; }
+
+.hoja-preview { margin-top: 8px; overflow-x: auto; }
+.hoja-preview table { border-collapse: collapse; width: 100%; font-size: 0.75rem; }
+.hoja-preview th, .hoja-preview td { border: 1px solid #333; padding: 4px 6px; text-align: left; }
+.hoja-preview th { background: #23262c; }
+.hoja-vacia { color: #777; font-style: italic; }
+
+.corridas { display: flex; flex-direction: column; gap: 16px; }
+
+.corrida {
+  background: #1e2126;
+  border: 1px solid #2c2f36;
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.corrida-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.corrida-nombre { font-weight: 600; }
+.corrida-estado { font-size: 0.8rem; padding: 2px 8px; border-radius: 12px; background: #333; }
+.corrida-estado.ok { background: #1e4620; color: #7fdb8a; }
+.corrida-estado.error { background: #4a1e1e; color: #ff8a8a; }
+
+.corrida-descargar {
+  margin-left: auto;
+  color: #8ab4f8;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.corrida-detener {
+  background: #4a1e1e;
+  color: #ff8a8a;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.corrida-detener:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.corrida-log {
+  background: #0e0f11;
+  border-radius: 6px;
+  padding: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.corrida-log .stderr { color: #ff8a8a; }
+
+.corrida-stdin-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.corrida-stdin-input {
+  flex-grow: 1;
+  background: #0e0f11;
+  border: 1px solid #333;
+  color: #e6e6e6;
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+.corrida-stdin-form button {
+  background: #2c2f36;
+  color: #e6e6e6;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.modulos { max-width: 920px; margin: auto; }
+.modulos a, .volver-panel { color: #a8c7fa; }
+.modulos .modulo { padding: 24px; text-decoration: none; }
+.modulo:hover { border-color: #8ab4f8; }
+.modulo h2, .modulo p, .informe-form h2 { margin: 0; }
+.modulo p { color: #d0d0d0; }
+.informe-form { gap: 14px; }
+.informe-form label { display: grid; gap: 5px; }
+.informe-form input, .informe-form textarea {
+  font: inherit; color: inherit; background: #14161a; border: 1px solid #696d77;
+  border-radius: 6px; padding: 8px; width: 100%;
+}
+.informe-form textarea { resize: vertical; }
+#informes li { margin-bottom: 8px; }
+#informe[hidden] { display: none; }
+#informe p { white-space: pre-wrap; overflow-wrap: anywhere; }
+#informe li { overflow-wrap: anywhere; }

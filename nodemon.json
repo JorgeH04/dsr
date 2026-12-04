@@ -1,0 +1,8 @@
+{
+  "ignore": [
+    "data/**",
+    "logs/**",
+    "tmp-uploads/**",
+    "node_modules/**"
+  ]
+}
